@@ -520,7 +520,7 @@ const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduc
     position: fixed;
     top: 0; left: 0;
     height: 2px;
-    background: linear-gradient(90deg, #00d4aa, #f0a500);
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
     z-index: 9999;
     transition: width 0.1s linear;
     width: 0%;
@@ -978,10 +978,21 @@ if (btnToggleGallery) {
 // Initial gallery setup (show top 8, hide extra)
 updateGalleryDisplay('all');
 
+/* ---- Helper: expand a collapsed section containing an anchor target ---- */
+function ensureSectionExpanded(target) {
+  if (!target) return;
+  const section = target.closest('main > section.section, body > section.section');
+  const disclosure = section && section.querySelector('.section-disclosure');
+  if (disclosure && disclosure.getAttribute('aria-expanded') !== 'true') {
+    disclosure.click();
+  }
+}
+
 /* ---- 4. Floating Quick-Dock Bar ---- */
 const quickDock = document.getElementById('quickDock');
 const dockButtons = document.querySelectorAll('.quick-dock-btn');
 const dockSections = [
+  { id: 'projects', el: document.getElementById('projects') },
   { id: 'about', el: document.getElementById('about') },
   { id: 'spectrum', el: document.getElementById('spectrum') },
   { id: 'experience', el: document.getElementById('experience') },
@@ -1031,6 +1042,7 @@ dockButtons.forEach((btn) => {
       const targetEl = document.querySelector(targetId);
       if (targetEl) {
         e.preventDefault();
+        ensureSectionExpanded(targetEl);
         // If clicking on Products (#spectrum), ensure the Products tab is active
         if (targetId === '#spectrum') {
           const productsTab = document.querySelector('.spec-tab-btn[data-spec-tab="products"]');
@@ -1047,17 +1059,18 @@ window.addEventListener('scroll', updateQuickDock, { passive: true });
 updateQuickDock();
 
 
-/* ---- Compact portfolio layout: work first, details on demand ---- */
+/* ---- Compact portfolio layout: core sections open, secondary details on demand ---- */
 (() => {
   const hero = document.getElementById('home');
   const projects = document.getElementById('projects');
 
-  // Put the strongest proof directly after the introduction.
+  // Ensure strongest proof is directly after the hero if DOM order differs.
   if (hero && projects && hero.nextElementSibling !== projects) {
     hero.after(projects);
   }
 
-  const sections = Array.from(document.querySelectorAll('body > section.section'));
+  const defaultExpandedSections = new Set(['projects', 'about', 'spectrum', 'experience', 'contact']);
+  const sections = Array.from(document.querySelectorAll('main > section.section, body > section.section'));
 
   sections.forEach((section) => {
     const header = section.querySelector('.section-header');
@@ -1102,9 +1115,9 @@ updateQuickDock();
         expanded ? 'Hide details' : 'Show details';
     };
 
-    // Keep the projects section open as the first portfolio proof; let
-    // visitors expand every other section only when they want its details.
-    setExpanded(section.id === 'projects');
+    // Keep core sections (Projects, About, Spectrum, Experience, Contact) visible;
+    // keep heavier secondary sections collapsed on initial load.
+    setExpanded(defaultExpandedSections.has(section.id));
 
     button.addEventListener('click', () => {
       setExpanded(button.getAttribute('aria-expanded') !== 'true');
@@ -1119,11 +1132,7 @@ updateQuickDock();
     } catch {
       return;
     }
-    const section = target && target.closest('body > section.section');
-    const disclosure = section && section.querySelector('.section-disclosure');
-    if (disclosure && disclosure.getAttribute('aria-expanded') !== 'true') {
-      disclosure.click();
-    }
+    ensureSectionExpanded(target);
   };
 
   // Navbar, quick-dock, and direct in-page links continue to work with
@@ -1138,11 +1147,7 @@ updateQuickDock();
     } catch {
       return;
     }
-    const section = target && target.closest('body > section.section');
-    const disclosure = section && section.querySelector('.section-disclosure');
-    if (disclosure && disclosure.getAttribute('aria-expanded') !== 'true') {
-      disclosure.click();
-    }
+    ensureSectionExpanded(target);
   });
 
   window.addEventListener('hashchange', expandHashTarget);
