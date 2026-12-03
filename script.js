@@ -404,58 +404,119 @@ const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduc
 
   /* ---- Preloader & Smooth hero reveal on load ---- */
   const preloader = document.getElementById('preloader');
-  const preloaderProgress = document.querySelector('.preloader-circle-progress');
-  const preloaderPercentage = document.querySelector('.preloader-percentage');
+  const preloaderLiquid = document.getElementById('preloaderLiquid');
+  const preloaderTrackFill = document.getElementById('preloaderTrackFill');
+  const preloaderPercentage = document.getElementById('preloaderPercentage');
+  const preloaderStatus = document.getElementById('preloaderStatus');
+  const preloaderSteps = Array.from(document.querySelectorAll('.preloader-step'));
+  const preloaderSlides = Array.from(document.querySelectorAll('.preloader-slide'));
 
-  if (preloader && preloaderProgress && preloaderPercentage) {
-    let progress = 0;
-    const circumference = 283;
+  const stageMessages = [
+    { min: 0, text: 'Bench Trials…' },
+    { min: 25, text: 'Sensory Evaluation…' },
+    { min: 50, text: 'Shelf-Life Validation…' },
+    { min: 75, text: 'Line Scale-Up…' },
+    { min: 95, text: 'Ready for Launch' },
+  ];
 
-    // Fake progress animation
-    const progressInterval = prefersReducedMotion ? null : setInterval(() => {
-      progress += Math.random() * 15;
-      if (progress > 100) progress = 100;
+  function updatePreloaderUI(pct) {
+    const clamped = Math.max(0, Math.min(100, pct));
+    // Flask liquid rises from y=106 (empty) to y=24 (full)
+    if (preloaderLiquid) {
+      const y = 106 - (clamped / 100) * 82;
+      preloaderLiquid.setAttribute('y', y.toFixed(1));
+    }
+    if (preloaderTrackFill) {
+      preloaderTrackFill.style.width = clamped + '%';
+    }
+    if (preloaderPercentage) {
+      preloaderPercentage.textContent = Math.round(clamped) + '%';
+    }
 
-      const offset = circumference - (progress / 100) * circumference;
-      preloaderProgress.style.strokeDashoffset = offset;
-      preloaderPercentage.textContent = Math.round(progress) + '%';
+    let currentIdx = 0;
+    preloaderSteps.forEach((step, idx) => {
+      const threshold = Number(step.dataset.threshold || 0);
+      if (clamped >= threshold) currentIdx = idx;
+    });
 
-      if (progress === 100) {
-        clearInterval(progressInterval);
-      }
-    }, 100);
+    preloaderSteps.forEach((step, idx) => {
+      step.classList.toggle('active', idx === currentIdx);
+      step.classList.toggle('done', idx < currentIdx || (clamped >= 100 && idx === preloaderSteps.length - 1));
+    });
 
-    window.addEventListener('load', () => {
-      // Ensure it completes to 100% on load
-      if (progressInterval !== null) clearInterval(progressInterval);
-      if (prefersReducedMotion) {
-        preloader.style.display = 'none';
-        document.querySelectorAll('.hero .reveal-up').forEach((el) => el.classList.add('visible'));
+    if (preloaderStatus) {
+      let msg = stageMessages[0].text;
+      stageMessages.forEach((s) => {
+        if (clamped >= s.min) msg = s.text;
+      });
+      preloaderStatus.textContent = msg;
+    }
+  }
+
+  function revealHeroElements(staggered) {
+    document.querySelectorAll('.hero .reveal-up').forEach((el, i) => {
+      if (!staggered) {
+        el.classList.add('visible');
         return;
       }
-      preloaderProgress.style.strokeDashoffset = 0;
-      preloaderPercentage.textContent = '100%';
+      setTimeout(() => {
+        el.classList.add('visible');
+      }, 100 + i * 140);
+    });
+  }
 
+  if (preloader && preloaderLiquid && preloaderPercentage) {
+    let progress = 0;
+    let finished = false;
+    let slideIdx = 0;
+
+    const slideInterval = (!prefersReducedMotion && preloaderSlides.length > 1)
+      ? setInterval(() => {
+          preloaderSlides[slideIdx].classList.remove('active');
+          slideIdx = (slideIdx + 1) % preloaderSlides.length;
+          preloaderSlides[slideIdx].classList.add('active');
+        }, 600)
+      : null;
+
+    const progressInterval = prefersReducedMotion
+      ? null
+      : setInterval(() => {
+          progress += Math.random() * 14 + 4;
+          if (progress > 96) progress = 96;
+          updatePreloaderUI(progress);
+        }, 90);
+
+    const finishPreloader = () => {
+      if (finished) return;
+      finished = true;
+      if (progressInterval !== null) clearInterval(progressInterval);
+      if (slideInterval !== null) clearInterval(slideInterval);
+
+      if (prefersReducedMotion) {
+        preloader.style.display = 'none';
+        revealHeroElements(false);
+        return;
+      }
+
+      updatePreloaderUI(100);
       setTimeout(() => {
         preloader.classList.add('fade-out');
         setTimeout(() => {
           preloader.style.display = 'none';
-          document.querySelectorAll('.hero .reveal-up').forEach((el, i) => {
-            setTimeout(() => {
-              el.classList.add('visible');
-            }, 100 + i * 150);
-          });
-        }, 500); // Wait for fade-out CSS transition
-      }, 400); // Small delay after hitting 100%
-    });
+          revealHeroElements(true);
+        }, 500);
+      }, 360);
+    };
+
+    if (document.readyState === 'complete') {
+      finishPreloader();
+    } else {
+      window.addEventListener('load', finishPreloader, { once: true });
+      // Fallback cap so slow third-party analytics never stall the preloader
+      setTimeout(finishPreloader, 3500);
+    }
   } else {
-    window.addEventListener('load', () => {
-      document.querySelectorAll('.hero .reveal-up').forEach((el, i) => {
-        setTimeout(() => {
-          el.classList.add('visible');
-        }, 200 + i * 150);
-      });
-    });
+    window.addEventListener('load', () => revealHeroElements(!prefersReducedMotion), { once: true });
   }
 
   /* ---- Navbar highlight on click ---- */
