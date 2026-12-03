@@ -1518,18 +1518,37 @@
         <p class="section-subtitle">Moments from international technical audits, product innovation, research hackathons, and industrial exposures.</p>
       </div>
 
-      <!-- Gallery Filter Tabs -->
-      <div class="gallery-filters" role="group" aria-label="Filter gallery photos">
-        <button class="gallery-filter-btn active" data-gallery-filter="all">All Moments</button>
-        <button class="gallery-filter-btn" data-gallery-filter="china">China Audit &amp; R&amp;D</button>
-        <button class="gallery-filter-btn" data-gallery-filter="expos">Expos &amp; Industry</button>
-        <button class="gallery-filter-btn" data-gallery-filter="research">Research &amp; Hackathons</button>
-        <button class="gallery-filter-btn" data-gallery-filter="community">Community &amp; Volunteering</button>
-        <button class="gallery-filter-btn" data-gallery-filter="academic">Academic Milestones</button>
+      <!-- Gallery View & Caption Controls -->
+      <div class="gallery-controls-bar">
+        <button id="btnOpenFullGallery" class="btn-gallery-toggle" type="button" aria-expanded="false" aria-controls="galleryGridWrap">
+          <svg class="gallery-open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span class="gallery-toggle-label">Open Full Gallery (48 Photos)</span>
+        </button>
+        <button id="btnToggleCaptions" class="btn-gallery-captions" type="button" aria-pressed="true">
+          <span class="captions-status-dot" aria-hidden="true"></span>
+          <span class="captions-toggle-label">Captions: On</span>
+        </button>
       </div>
 
-      <!-- Bento Grid Gallery -->
-      <div class="gallery-bento-grid" id="galleryGrid">
+      <!-- Auto-Sliding Photo Showcase -->
+      <div class="gallery-marquee" id="galleryMarquee" aria-label="Auto-sliding photo showcase">
+        <div class="gallery-marquee-track" id="galleryMarqueeTrack"></div>
+      </div>
+
+      <!-- Full Gallery Grid (expanded on click) -->
+      <div class="gallery-full-wrap" id="galleryGridWrap" hidden>
+        <!-- Gallery Filter Tabs -->
+        <div class="gallery-filters" role="group" aria-label="Filter gallery photos">
+          <button class="gallery-filter-btn active" data-gallery-filter="all">All (48)</button>
+          <button class="gallery-filter-btn" data-gallery-filter="china">China Audit &amp; R&amp;D</button>
+          <button class="gallery-filter-btn" data-gallery-filter="expos">Expos &amp; Industry</button>
+          <button class="gallery-filter-btn" data-gallery-filter="research">Research &amp; Hackathons</button>
+          <button class="gallery-filter-btn" data-gallery-filter="community">Community &amp; Volunteering</button>
+          <button class="gallery-filter-btn" data-gallery-filter="academic">Academic &amp; Portraits</button>
+        </div>
+
+        <!-- Bento Grid Gallery -->
+        <div class="gallery-bento-grid expanded" id="galleryGrid">
 
         <!-- 1. China Group Photo (Featured Large) -->
         <div class="gallery-card featured-large photo-lightbox-trigger" data-category="china" data-src="images/experience/china_factory_group.webp">
@@ -1741,16 +1760,278 @@
             <span class="gallery-card-icon">⚙️</span>
           </div>
         </div>
-      </div>
+        <!-- 22. Portrait – Hafin Parokkot -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="academic" data-src="hafin.webp">
+          <img src="hafin.webp" alt="Hafin Parokkot – Food Technologist" loading="lazy" width="400" height="400" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">Portrait</span>
+            <h3 class="gallery-card-title">Hafin Parokkot · Food Technologist</h3>
+            <span class="gallery-card-icon">👤</span>
+          </div>
+        </div>
 
-      <!-- Gallery Show More / Less Toggle -->
-      <div class="gallery-toggle-wrap" id="galleryToggleWrap">
-        <button id="btnToggleGallery" class="btn-gallery-toggle" aria-expanded="false" aria-controls="galleryGrid">
-          <span class="gallery-toggle-label">Show All 21 Photos &amp; Moments</span>
-          <svg class="gallery-toggle-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </button>
+        <!-- 23. Hero Lab Bench (No caption) -->
+        <div class="gallery-card no-caption photo-lightbox-trigger" data-category="academic" data-src="images/hero_lab.webp">
+          <img src="images/hero_lab.webp" alt="Lab bench formulation trials" loading="lazy" width="523" height="523" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-icon">🔍</span>
+          </div>
+        </div>
+
+        <!-- 24. Gulfood 8 (No caption) -->
+        <div class="gallery-card no-caption photo-lightbox-trigger" data-category="expos" data-src="images/experience/gulfood_8.webp">
+          <img src="images/experience/gulfood_8.webp" alt="Gulfood Manufacturing 2025 industry connection" loading="lazy" width="1920" height="1440" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-icon">🔍</span>
+          </div>
+        </div>
+
+        <!-- 25. SOLACE 5 (No caption) -->
+        <div class="gallery-card no-caption photo-lightbox-trigger" data-category="community" data-src="images/activities/solace_5.webp">
+          <img src="images/activities/solace_5.webp" alt="SOLACE volunteers gathering" loading="lazy" width="1080" height="1080" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-icon">🔍</span>
+          </div>
+        </div>
+
+        <!-- 26. Rotaract 4 (No caption) -->
+        <div class="gallery-card no-caption photo-lightbox-trigger" data-category="community" data-src="images/activities/rotaract_4.webp">
+          <img src="images/activities/rotaract_4.webp" alt="KUFOS campus community event group photo" loading="lazy" width="1080" height="1080" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-icon">🔍</span>
+          </div>
+        </div>
+
+        <!-- 27. Gulfood 2 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="expos" data-src="images/experience/gulfood_2.webp">
+          <img src="images/experience/gulfood_2.webp" alt="FoodTech Summit – Low-Pressure Extrusion Production presentation" loading="lazy" width="1920" height="1440" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">FoodTech Summit</span>
+            <h3 class="gallery-card-title">Low-Pressure Extrusion Session</h3>
+            <span class="gallery-card-icon">⚙️</span>
+          </div>
+        </div>
+
+        <!-- 28. Gulfood 3 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="expos" data-src="images/experience/gulfood_3.webp">
+          <img src="images/experience/gulfood_3.webp" alt="FoodTech Summit – Innovation for future growth keynote" loading="lazy" width="1440" height="1920" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">FoodTech Summit</span>
+            <h3 class="gallery-card-title">Innovation for Future Growth Keynote</h3>
+            <span class="gallery-card-icon">🎤</span>
+          </div>
+        </div>
+
+        <!-- 29. Gulfood 4 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="expos" data-src="images/experience/gulfood_4.webp">
+          <img src="images/experience/gulfood_4.webp" alt="Gulfood Manufacturing 2025 – main stage, Dubai World Trade Centre" loading="lazy" width="1920" height="1342" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">Trade Expo</span>
+            <h3 class="gallery-card-title">Gulfood Main Stage · DWTC</h3>
+            <span class="gallery-card-icon">🏛️</span>
+          </div>
+        </div>
+
+        <!-- 30. Gulfood 5 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="expos" data-src="images/experience/gulfood_5.webp">
+          <img src="images/experience/gulfood_5.webp" alt="FoodTech Summit keynote session on food innovation" loading="lazy" width="1440" height="1920" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">FoodTech Summit</span>
+            <h3 class="gallery-card-title">Food Innovation Keynote</h3>
+            <span class="gallery-card-icon">💡</span>
+          </div>
+        </div>
+
+        <!-- 31. Gulfood 6 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="expos" data-src="images/experience/gulfood_6.webp">
+          <img src="images/experience/gulfood_6.webp" alt="Gulfood Manufacturing – exhibition floor exploration" loading="lazy" width="1440" height="1920" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">Trade Expo</span>
+            <h3 class="gallery-card-title">Gulfood Exhibition Floor</h3>
+            <span class="gallery-card-icon">🌍</span>
+          </div>
+        </div>
+
+        <!-- 32. Gulfood 7 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="expos" data-src="images/experience/gulfood_7.webp">
+          <img src="images/experience/gulfood_7.webp" alt="Gulfood Manufacturing 2025 – processing technology showcase" loading="lazy" width="1440" height="1920" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">Processing Tech</span>
+            <h3 class="gallery-card-title">Gulfood Technology Showcase</h3>
+            <span class="gallery-card-icon">🏭</span>
+          </div>
+        </div>
+
+        <!-- 33. FoodTech Kerala -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="expos" data-src="images/experience/foodtech_kerala.webp">
+          <img src="images/experience/foodtech_kerala.webp" alt="Official visit to FoodTech Kerala 2025 with Pavizham management" loading="lazy" width="1280" height="960" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">Industry Expo</span>
+            <h3 class="gallery-card-title">FoodTech Kerala 2025</h3>
+            <span class="gallery-card-icon">🏭</span>
+          </div>
+        </div>
+
+        <!-- 34. Pavizham Sales -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="expos" data-src="images/experience/pavizham_sales.webp">
+          <img src="images/experience/pavizham_sales.webp" alt="Visiting a retail outlet with the Pavizham sales and delivery team" loading="lazy" width="960" height="1280" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">Supply Chain</span>
+            <h3 class="gallery-card-title">Pavizham Sales &amp; Distribution</h3>
+            <span class="gallery-card-icon">🚚</span>
+          </div>
+        </div>
+
+        <!-- 35. CWRDM 2 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="research" data-src="images/projects/cwrdm_2.webp">
+          <img src="images/projects/cwrdm_2.webp" alt="Colleagues at the CWRDM facility" loading="lazy" width="1280" height="1170" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">Dissertation R&amp;D</span>
+            <h3 class="gallery-card-title">CWRDM Research Facility</h3>
+            <span class="gallery-card-icon">🧪</span>
+          </div>
+        </div>
+
+        <!-- 36. CWRDM 3 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="research" data-src="images/projects/cwrdm_3.webp">
+          <img src="images/projects/cwrdm_3.webp" alt="Experimental setup with Microbial Fuel Cells" loading="lazy" width="1280" height="960" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">Bioelectrochemistry</span>
+            <h3 class="gallery-card-title">Microbial Fuel Cell Setup</h3>
+            <span class="gallery-card-icon">⚡</span>
+          </div>
+        </div>
+
+        <!-- 37. CWRDM 4 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="research" data-src="images/projects/cwrdm_4.webp">
+          <img src="images/projects/cwrdm_4.webp" alt="Site visit to Milma Kozhikode Dairy effluent treatment plant" loading="lazy" width="2048" height="1536" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">Industrial Visit</span>
+            <h3 class="gallery-card-title">Milma Dairy Effluent Plant</h3>
+            <span class="gallery-card-icon">🏭</span>
+          </div>
+        </div>
+
+        <!-- 38. CWRDM 5 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="research" data-src="images/projects/cwrdm_5.webp">
+          <img src="images/projects/cwrdm_5.webp" alt="Conducting laboratory analysis for the bioelectrochemical system" loading="lazy" width="1920" height="1440" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">Lab Analysis</span>
+            <h3 class="gallery-card-title">Bioelectrochemical Lab Testing</h3>
+            <span class="gallery-card-icon">🔬</span>
+          </div>
+        </div>
+
+        <!-- 39. CWRDM 6 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="research" data-src="images/projects/cwrdm_6.webp">
+          <img src="images/projects/cwrdm_6.webp" alt="Reviewing data at a grama panchayat" loading="lazy" width="960" height="1280" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">Field Survey</span>
+            <h3 class="gallery-card-title">Panchayat Water Stress Survey</h3>
+            <span class="gallery-card-icon">📍</span>
+          </div>
+        </div>
+
+        <!-- 40. CWRDM 7 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="research" data-src="images/projects/cwrdm_7.webp">
+          <img src="images/projects/cwrdm_7.webp" alt="Field site visit in Malappuram District" loading="lazy" width="1280" height="960" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">Fieldwork</span>
+            <h3 class="gallery-card-title">Malappuram Field Site Survey</h3>
+            <span class="gallery-card-icon">🗺️</span>
+          </div>
+        </div>
+
+        <!-- 41. URSA 3 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="research" data-src="images/projects/ursa_3.webp">
+          <img src="images/projects/ursa_3.webp" alt="Mentoring session at URSA Major Hackathon" loading="lazy" width="1280" height="960" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">URSA Research</span>
+            <h3 class="gallery-card-title">URSA Mentoring Session</h3>
+            <span class="gallery-card-icon">💬</span>
+          </div>
+        </div>
+
+        <!-- 42. URSA 4 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="research" data-src="images/projects/ursa_4.webp">
+          <img src="images/projects/ursa_4.webp" alt="Visit to Cochin Smart Mission Limited" loading="lazy" width="1280" height="577" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">Stakeholder Visit</span>
+            <h3 class="gallery-card-title">Cochin Smart Mission Limited</h3>
+            <span class="gallery-card-icon">🏢</span>
+          </div>
+        </div>
+
+        <!-- 43. URSA 6 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="research" data-src="images/projects/ursa_6.webp">
+          <img src="images/projects/ursa_6.webp" alt="Listening to expert speakers on urban sustainability" loading="lazy" width="2048" height="1434" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">Global Hackathon</span>
+            <h3 class="gallery-card-title">Urban Sustainability Sessions</h3>
+            <span class="gallery-card-icon">🎙️</span>
+          </div>
+        </div>
+
+        <!-- 44. URSA 7 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="research" data-src="images/projects/ursa_7.webp">
+          <img src="images/projects/ursa_7.webp" alt="Networking and collaboration with multidisciplinary researchers" loading="lazy" width="1620" height="1080" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">Collaboration</span>
+            <h3 class="gallery-card-title">Research Team Networking</h3>
+            <span class="gallery-card-icon">🤝</span>
+          </div>
+        </div>
+
+        <!-- 45. Karyashala 1 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="academic" data-src="images/activities/karyashala_1.webp">
+          <img src="images/activities/karyashala_1.webp" alt="Participants at the Karyashala Workshop" loading="lazy" width="1280" height="853" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">SERB Workshop</span>
+            <h3 class="gallery-card-title">KARYASHALA Workshop Cohort</h3>
+            <span class="gallery-card-icon">🎓</span>
+          </div>
+        </div>
+
+        <!-- 46. Karyashala 4 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="academic" data-src="images/activities/karyashala_4.webp">
+          <img src="images/activities/karyashala_4.webp" alt="Presentation by Dr. Magesh N S on publishing" loading="lazy" width="1280" height="960" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">Publishing</span>
+            <h3 class="gallery-card-title">Scientific Publishing Session</h3>
+            <span class="gallery-card-icon">📝</span>
+          </div>
+        </div>
+
+        <!-- 47. Karyashala 5 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="academic" data-src="images/activities/karyashala_5.webp">
+          <img src="images/activities/karyashala_5.webp" alt="Attending lecture sessions at the workshop" loading="lazy" width="1280" height="960" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">SERB Workshop</span>
+            <h3 class="gallery-card-title">Electrochemical Tech Lectures</h3>
+            <span class="gallery-card-icon">📚</span>
+          </div>
+        </div>
+
+        <!-- 48. SOLACE 3 -->
+        <div class="gallery-card photo-lightbox-trigger" data-category="community" data-src="images/activities/solace_3.webp">
+          <img src="images/activities/solace_3.webp" alt="Feeding a child during a birthday celebration" loading="lazy" width="1080" height="741" />
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-category">Community Care</span>
+            <h3 class="gallery-card-title">SOLACE Moments of Care</h3>
+            <span class="gallery-card-icon">💛</span>
+          </div>
+        </div>
+        </div>
+
+        <!-- Back to Auto-Slide View -->
+        <div class="gallery-toggle-wrap" id="galleryToggleWrap">
+          <button id="btnCollapseFullGallery" class="btn-gallery-toggle expanded" type="button" aria-controls="galleryGridWrap">
+            <span class="gallery-toggle-label">Back to Auto-Slide View</span>
+            <svg class="gallery-toggle-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -2665,7 +2946,16 @@
     <button class="photo-lightbox-close" id="lightboxClose" aria-label="Close fullscreen photo">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </button>
-    <img id="lightboxImg" src="" alt="" />
+    <button class="photo-lightbox-nav photo-lightbox-prev" id="lightboxPrev" aria-label="Previous photo" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <figure class="photo-lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption class="photo-lightbox-caption" id="lightboxCaption" hidden></figcaption>
+    </figure>
+    <button class="photo-lightbox-nav photo-lightbox-next" id="lightboxNext" aria-label="Next photo" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
   </div>
 
   <!-- EmailJS SDK v4 -->
