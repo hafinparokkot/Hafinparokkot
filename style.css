@@ -4505,3 +4505,123 @@ video,
     height: 38px;
   }
 }
+
+/* ------ Uniform SVG Icon Badges, Grouped Bullets & WhatsApp Contact Card ------ */
+.project-icon,
+.pub-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--accent-rgb), 0.24);
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.project-icon svg,
+.pub-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.info-icon,
+.contact-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.contact-card-icon {
+  width: 42px;
+  height: 42px;
+}
+
+.info-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.contact-card-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.exp-bullet-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.exp-group-heading {
+  font-family: var(--font-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+  margin-bottom: 0.5rem;
+}
+
+.contact-card-split {
+  flex-wrap: wrap;
+}
+
+.contact-card-split .contact-card-value:hover {
+  color: var(--accent-primary);
+}
+
+.contact-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.contact-action-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--border-card);
+  color: var(--text-primary);
+  background: rgba(var(--accent-rgb), 0.08);
+  transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.contact-action-pill:hover {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  transform: translateY(-1px);
+}
+
+.contact-action-whatsapp {
+  border-color: rgba(var(--accent-rgb), 0.35);
+  color: var(--accent-primary);
+}
+
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .about-bg-video {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-card-actions {
+    width: 100%;
+    padding-left: 58px;
+  }
+}

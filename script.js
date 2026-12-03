@@ -1299,3 +1299,35 @@ updateQuickDock();
   expandHashTarget();
 })();
 
+/* ---- Lazy desktop-only About background video (saves mobile & data-saver bandwidth) ---- */
+(() => {
+  const video = document.querySelector('.about-bg-video[data-video-src]');
+  if (!video) return;
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+  const isDesktop = window.matchMedia('(min-width: 769px)').matches;
+  if (prefersReducedMotion || saveData || !isDesktop) return;
+
+  const activateVideo = () => {
+    if (video.dataset.loaded === 'true') return;
+    video.dataset.loaded = 'true';
+    video.src = video.dataset.videoSrc;
+    video.play().catch(() => {});
+  };
+
+  if ('IntersectionObserver' in window) {
+    const aboutSec = document.getElementById('about') || video;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          activateVideo();
+          obs.disconnect();
+        }
+      },
+      { rootMargin: '250px 0px' }
+    );
+    obs.observe(aboutSec);
+  } else {
+    activateVideo();
+  }
+})();
+
