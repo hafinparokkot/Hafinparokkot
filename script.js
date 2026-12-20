@@ -1054,6 +1054,7 @@ function buildGalleryMarquee() {
     imgEl.loading = 'lazy';
     if (img?.getAttribute('width')) imgEl.width = Number(img.getAttribute('width'));
     if (img?.getAttribute('height')) imgEl.height = Number(img.getAttribute('height'));
+    if (img?.style?.objectPosition) imgEl.style.objectPosition = img.style.objectPosition;
     btn.appendChild(imgEl);
 
     if (!isNoCaption && (category || title)) {
